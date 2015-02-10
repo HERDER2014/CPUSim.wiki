@@ -14,7 +14,7 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 **Erläuterungen**  
 `x` = Hexadezimalwert  
 `R` = (Wert in) Register  
-`[R]` = (Wert an) Adresse des Wertes in Register
+`[R]` = (Wert an) Adresse des Wertes in Register  
 `[x]` = (Wert an) Adresse des Hexadezimalwertes    
 
 `mov x,y` - schreibt den Wert y in x
