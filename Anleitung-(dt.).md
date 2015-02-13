@@ -5,10 +5,12 @@
 3. Benutzung des Programms
 
 ***
+***
 ###1. Systemanforderungen###
 Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **DualCore**-Prozessor.
 
 ***
+
 
 ###2. Befehlssatz###
 **Erläuterungen**  
@@ -17,54 +19,107 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 `[R]` = (Wert an) Adresse des Wertes in Register  
 `[x]` = (Wert an) Adresse des Hexadezimalwertes    
 
-`mov x,y` - schreibt den Wert y in x
->mov R,x  
->mov R,[R]  
->mov R,[x]  
->mov [R],R  
->mov [x],R  
->mov R,R  
->mov R,[R+x] ()  
->mov [R+x],R  
+**Verschiebungsbefehle**
+>`mov a,b` - schreibt den Wert y in x
+>>mov R,x  
+>>mov R,[R]  
+>>mov R,[x]  
+>>mov [R],R  
+>>mov [x],R  
+>>mov R,R  
+>>mov R,[R+x] ()  
+>>mov [R+x],R  
+>>movb[x],R  
+>>movw[x],R  
    
-`add x,y` - addiert die Werte x und y und schreibt das Ergebnis in x
->add R,x  
->add R,[R]  
->add R,[x]  
->add R,R  
-  
-`sub x,y` - subtrahiert den Wert y von x und schreibt das Ergebnis in x 
->sub R,x  
->sub R,[x]  
->sub R,[R]  
->sub R,R  
- 
-`mul x,y` - multipliziert die Werte x und y miteinander und schreibt das Ergebnis in x
->mul R,x  
->mul R,[x]  
->mul R,[R]  
->mul R,R  
-  
-`div x,y` - dividiert den Wert y durch x und schreibt das Ergebnis in x
->div R,x  
->div R,[x]  
->div R,[R]  
->div R,R
-  
-`mod x,y` - dividiert den Wert y durch x und schreibt den Rest in x  
->mod R,x ()  
->mod R,[x] ()  
->mod R,[R] ()  
->mod R,R ()  
+**Rechenoperationen**  
+>`add a,b` - addiert die Werte a und b und schreibt das Ergebnis in a  
+>>add R,x  
+>>add R,[R]  
+>>add R,[x]  
+>>add R,R  
+>  
+>`sub a,b` - subtrahiert den Wert b von a und schreibt das Ergebnis in a   
+>>sub R,x  
+>>sub R,[x]  
+>>sub R,[R]  
+>>sub R,R  
+>
+>`mul a,b` - multipliziert die Werte a und b miteinander und schreibt das Ergebnis in a  
+>>mul R,x  
+>>mul R,[x]  
+>>mul R,[R]  
+>>mul R,R  
+>  
+>`div a,b` - dividiert den Wert b durch a und schreibt das Ergebnis in a  
+>>div R,x  
+>>div R,[x]  
+>>div R,[R]  
+>>div R,R
+>  
+>`mod a,b` - dividiert den Wert b durch a und schreibt den Rest in a  
+>>mod R,x ()  
+>>mod R,[x] ()  
+>>mod R,[R] ()  
+>>mod R,R ()  
 
-`cmp x,y` - vergleicht die Werte x und y miteinander und setzt in folgenden Fällen ein "Flag"  
-x = y - setzt 'Z'-Flag  
-x < y - setzt 'S'-Flag  
-> cmp R,x  
+**Vergleiche**  
+>`cmp a,b` - vergleicht die Werte a und b miteinander und setzt in folgenden Fällen ein "Flag"  
+>a = b - setzt 'Z'-Flag  
+>a < b - setzt 'S'-Flag  
+>> cmp R,x  
 
-`jmp x`
->jmp [R]
->jmp [x]
->jmp lbl
+**Sprungbefehle**  
+>`jmp a` - unbedingter Sprung: springt zu Adresse a 
+>>jmp [R]  
+>>jmp [x]  
+>>jmp lbl  
+>
+>`js a` - bedingter Sprung: wenn S-Flag gesetzt, springe zu Adresse a 
+>>js lbl  
+>>js [x]  
+>>js [R]  
+>
+>`jz a` - bedingter Sprung: wenn Z-Flag gesetzt, springe zu Adresse a
+>>jz lbl  
+>>jz [x]  
+>>jz [R]  
+>
+>`je a` - bedingter Sprung: 
+>>je lbl  
+>>je [x]  
+>>je [R]  
+>
+>`call a` - Aufruf einer im Operanden angegebenen Unterroutine: speichert die Adresse nach dem CALL-Befehl auf dem Stack ab und springt in das Unterprogramm a, das durch `ret` beendet werden kann
+>>call [x]  
+>>call [R]  
+>>call lbl  
+>
+>`ret` - beendet die Unterroutine und fährt an der im Stack abgelegten Adresse fort
+
+**Stackbefehle**
+>`push a` - legt den Wert a im RAM auf dem Stack ab 
+>>push R  
+>>push x  
+>
+>`pop a` - löscht den Top-Wert des Stacks (mit Parameter a: und gibt ihn in a aus)
+>>pop  
+>>pop R  
+
+**Logische Befehle**
+>`not a` - NICHT-Verknüpfung
+>>not R  
+>
+>`and a,b` - UND-Verknüpfung
+>>and R,x  
+>>and R,R  
+>
+>`or a,b` - ODER-Verknüpfung
+>>or R,x  
+>>or R,R  
+  
+**Sonstige Befehle**  
+`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
+
 ***
 ###3. Bedienung des Programms###
