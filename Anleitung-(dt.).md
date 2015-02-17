@@ -11,7 +11,6 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 
 ***
 
-
 ###2. Befehlssatz###
 **Erläuterungen**  
 `x` = Hexadezimalwert  
@@ -27,7 +26,7 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >>mov [R],R  
 >>mov [x],R  
 >>mov R,R  
->>mov R,[R+x] ()  
+>>mov R,[R+x]    
 >>mov [R+x],R  
 >>movb[x],R  
 >>movw[x],R  
@@ -58,47 +57,79 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >>div R,R
 >  
 >`mod a,b` - dividiert den Wert b durch a und schreibt den Rest in a  
->>mod R,x ()  
->>mod R,[x] ()  
->>mod R,[R] ()  
->>mod R,R ()  
+>>mod R,x  
+>>mod R,[x]  
+>>mod R,[R]  
+>>mod R,R  
+>
+>`inc a` - erhöht den Wert von a  
+>>inc R  
+>
+>`dec a` - verringert den Wert von a  
+>>dec R  
 
 **Vergleiche**  
 >`cmp a,b` - vergleicht die Werte a und b miteinander und setzt in folgenden Fällen ein "Flag"  
 >a = b - setzt 'Z'-Flag  
 >a < b - setzt 'S'-Flag  
 >> cmp R,x  
+>> cmp R,R 
 
 **Sprungbefehle**  
->`jmp a` - unbedingter Sprung: springt zu Adresse a 
+>`jmp a` - unbedingter Sprung: springt zu Adresse a  
 >>jmp [R]  
 >>jmp [x]  
 >>jmp lbl  
 >
->`js a` - bedingter Sprung: wenn S-Flag gesetzt, springe zu Adresse a 
+>`js a` - bedingter Sprung: wenn S-Flag gesetzt, springe zu Adresse a  
 >>js lbl  
 >>js [x]  
 >>js [R]  
 >
->`jz a` - bedingter Sprung: wenn Z-Flag gesetzt, springe zu Adresse a
+>`jns a` - bedingter Sprung: wenn S-Flag nicht gesetzt, springe zu Adresse a  
+>>jns lbl  
+>>jns [x]  
+>>jns [R]  
+>
+>`jz a` - bedingter Sprung: wenn Z-Flag gesetzt, springe zu Adresse a  
 >>jz lbl  
 >>jz [x]  
 >>jz [R]  
 >
->`je a` - bedingter Sprung: 
+>`jnz a` - bedingter Sprung: wenn Z-Flag nicht gesetzt, springe zu Adresse a    
+>>jnz lbl  
+>>jnz [x]  
+>>jnz [R]  
+>
+>`je a` - bedingter Sprung: äquivalent zu jz 
 >>je lbl  
 >>je [x]  
 >>je [R]  
+>
+>`jne a` - bedingter Sprung: äquivalent zu jnz 
+>>jne lbl  
+>>jne [x]  
+>>jne [R]  
+>
+>`jo a` - bedingter Sprung: wenn O-Flag (overflow) gesetzt, springe zu Adresse a 
+>>jo lbl  
+>>jo [x]  
+>>jo [R]   
+>
+>`jno a` - bedingter Sprung: wenn O-Flag (overflow) nicht gesetzt, springe zu Adresse a 
+>>jno lbl  
+>>jno [x]  
+>>jno [R]  
 >
 >`call a` - Aufruf einer im Operanden angegebenen Unterroutine: speichert die Adresse nach dem CALL-Befehl auf dem Stack ab und springt in das Unterprogramm a, das durch `ret` beendet werden kann
 >>call [x]  
 >>call [R]  
 >>call lbl  
 >
->`ret` - beendet die Unterroutine und fährt an der im Stack abgelegten Adresse fort
+>>`ret` - beendet die Unterroutine und fährt an der im Stack abgelegten Adresse fort
 
 **Stackbefehle**
->`push a` - legt den Wert a im RAM auf dem Stack ab 
+>`push a` - legt den Wert a im RAM auf dem Stack ab  
 >>push R  
 >>push x  
 >
@@ -116,10 +147,24 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >
 >`or a,b` - ODER-Verknüpfung
 >>or R,x  
->>or R,R  
+>>or R,R 
+> 
+>`xor a,b` - XODER-Verknüpfung
+>>xor R,x  
+>>xor R,R  
   
 **Sonstige Befehle**  
-`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
+>`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
 
 ***
-###3. Bedienung des Programms###
+###3. Bedienung des Programms###  
+
+***
+###4. FAQ###
+1. `mov` in RAM überschreibt Bytes bei der Bildschirmausgabe.  
+A: `mov` schreibt standardmäßig ein Word, benutze `movb` um ein Überschreiben zu verhindern.  
+
+2. Wo liegt der Unterschied zwischen den einzelnen Registern?  
+A:  
+
+3. 
