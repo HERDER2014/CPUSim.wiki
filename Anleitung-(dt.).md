@@ -19,8 +19,8 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 `[x]` = (Wert an) Adresse des Hexadezimalwertes    
 
 **Verschiebungsbefehle**
->`mov a,b` - schreibt den Wert y in x
->>mov R,x  
+>`mov a,b` - schreibt den Wert y in x  
+>>mov R,x 
 >>mov R,[R]  
 >>mov R,[x]  
 >>mov [R],R  
@@ -28,8 +28,8 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >>mov R,R  
 >>mov R,[R+x]    
 >>mov [R+x],R  
->>movb[x],R  
->>movw[x],R  
+>>movb[x],R (schreibt den Wert als Byte)
+>>movw[x],R (schreibt den Wert als Word, standardmäßig bei mov)
    
 **Rechenoperationen**  
 >`add a,b` - addiert die Werte a und b und schreibt das Ergebnis in a  
@@ -156,8 +156,27 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 **Sonstige Befehle**  
 >`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
 
-***
-###3. Bedienung des Programms###  
+***  
+###3. Bedienung des Programms###
+**Programm assemblieren und starten**  
+Assembliere das Programm per Mausklick auf `Assemble`. 
+Um es zu starten, hast Du mehrere Möglichkeiten:   
+`Run` - das Programm wird ohne Verzögerung ausgeführt  
+`Step` - führt einen Programmschritt aus  
+`Step Over` - tut alles und nichts  
+
+**Bedeutung der Zellen-Markierungen im RAM**  
+Markierungen geben Positionen von Pointer im RAM an:  
+gelbe Zelle - Instruction-Pointer  
+blaue Zelle - Base-Pointer  
+dunkelgrüne Zelle - Stack-Pointer  
+hellgrüne Zelle - Video-Pointer  
+
+**Größe des (V-)RAM ändern**  
+Wähle im Menü `Options` aus.  
+Um die Größe des RAM zu ändern, ändere den Wert (in Byte) hinter `RAM Size`.  
+Um die Größe des V-RAM zu ändern, ändere den Wert (in Byte) hinter `V-RAM Size`.  
+Die Änderung wird mit der nächsten Assemblierung aktiv.
 
 ***
 ###4. FAQ###
@@ -165,6 +184,9 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 A: `mov` schreibt standardmäßig ein Word, benutze `movb` um ein Überschreiben zu verhindern.  
 
 2. Wo liegt der Unterschied zwischen den einzelnen Registern?  
-A:  
+A: AX (gesamt) - ganzes Register wird benutzt  
+AL (low) - hinterer Teil des Registers wird benutzt    
+AH (high) - vorderer Teil des Registers wird benutzt    
 
-3. 
+3. Frage  
+A: Antwort
