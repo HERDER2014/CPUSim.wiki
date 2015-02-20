@@ -163,8 +163,7 @@ Assembliere das Programm per Mausklick auf `Assemble`.
 Um es zu starten, hast Du mehrere Möglichkeiten:   
 `Run` - das Programm wird ohne Verzögerung ausgeführt  
 `Step` - führt einen Programmschritt aus  
-`Step Over` - führt das Programm bis zum nächsten Programmaufruf aus
-            - http://www.bigfootsupport.com/images/stories/pdf/Step-Over-assembly-sheet.pdf
+`Step Over` - führt das Programm bis zum nächsten Programmaufruf aus   (http://www.bigfootsupport.com/images/stories/pdf/Step-Over-assembly-sheet.pdf)
 
 **Bedeutung der Zellen-Markierungen im RAM**  
 Markierungen geben Positionen von Pointer im RAM an:  
