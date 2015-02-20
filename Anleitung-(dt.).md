@@ -163,7 +163,7 @@ Assembliere das Programm per Mausklick auf `Assemble`.
 Um es zu starten, hast Du mehrere Möglichkeiten:   
 `Run` - das Programm wird ohne Verzögerung ausgeführt  
 `Step` - führt einen Programmschritt aus  
-`Step Over` - tut alles und nichts  
+`Step Over` - führt das Programm bis zum nächsten Programmaufruf aus
 
 **Bedeutung der Zellen-Markierungen im RAM**  
 Markierungen geben Positionen von Pointer im RAM an:  
