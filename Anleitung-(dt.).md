@@ -193,9 +193,19 @@ Wähle im Menü `Options` aus.
 Sollte ein Programm nicht wie gewünscht funktionieren, kann das Setzen eines sogenannten Breakpoints bei der Suche nach dem Fehler helfen. Dabei stoppt das Programm automatisch an der gewünschten Stelle, um beispielsweise Werte im RAM auszulesen.  
 Setze einen Breakpoint, indem Du auf die entsprechende Zeilennummer klickst. Die rote Färbung sowie die rote Markierung vor der Zeilennummer markieren den Breakpoint. Es ist möglich, auch mehrere Breakpoints innerhalb eines Programms zu setzen.  
 
+***  
 
-***
-###4. Problembehebung###
+###4. Problembehebung  
+
+**Fehlermeldungen**  
+`Wrong Number of Operands`  
+Die Anzahl der Operanden der Funktion stimmen nicht mit der erwarteten überein. Überprüfe die Syntax des verwendeten Befehls.  
+
+`Invalid Operands`  
+Die verwendeten Operanden des Befehls sind ungültig und dürfen nicht in dieser Form benutzt werden. Überprüfe die Anforderungen an die Operanden des jeweiligen Befehls.  
+
+**FAQ**  
+
 1. `mov` in RAM überschreibt Bytes bei der Bildschirmausgabe.  
 A: `mov` schreibt standardmäßig ein Word, benutze `movb` um ein Überschreiben zu verhindern.  
 
@@ -203,6 +213,3 @@ A: `mov` schreibt standardmäßig ein Word, benutze `movb` um ein Überschreiben
 A: AX (gesamt) - ganzes Register wird benutzt  
 AL (low) - hinterer Teil des Registers wird benutzt    
 AH (high) - vorderer Teil des Registers wird benutzt    
-
-3. Frage  
-A: Antwort
