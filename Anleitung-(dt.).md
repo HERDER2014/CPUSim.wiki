@@ -2,7 +2,8 @@
 ###Inhalt###
 1. Systemanforderungen
 2. Befehlssatz
-3. Benutzung des Programms
+3. Benutzung des Programms  
+4. Problembehebung  
 
 ***
 ***
@@ -152,6 +153,14 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >`xor a,b` - XODER-Verknüpfung
 >>xor R,x  
 >>xor R,R  
+
+**Ein- und Ausgabebefehle**  
+>`IN a` - Eingabe eines Tastaturbefehls  
+>>IN R  
+>  
+>`OUT a` - Ausgabe über den Video-RAM   
+>>OUT R  
+>>OUT x  
   
 **Sonstige Befehle**  
 >`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
@@ -163,7 +172,7 @@ Assembliere das Programm per Mausklick auf `Assemble`.
 Um es zu starten, hast Du mehrere Möglichkeiten:   
 `Run` - das Programm wird ohne Verzögerung ausgeführt  
 `Step` - führt einen Programmschritt aus  
-`Step Over` - führt das Programm bis zum nächsten Programmaufruf aus   (http://www.bigfootsupport.com/images/stories/pdf/Step-Over-assembly-sheet.pdf)
+`Step Over` - führt das Programm bis zum nächsten Programmaufruf aus  
 
 **Bedeutung der Zellen-Markierungen im RAM**  
 Markierungen geben Positionen von Pointer im RAM an:  
@@ -174,12 +183,19 @@ hellgrüne Zelle - Video-Pointer
 
 **Größe des (V-)RAM ändern**  
 Wähle im Menü `Options` aus.  
-Um die Größe des RAM zu ändern, ändere den Wert (in Byte) hinter `RAM Size`.  
-Um die Größe des V-RAM zu ändern, ändere den Wert (in Byte) hinter `V-RAM Size`.  
-Die Änderung wird mit der nächsten Assemblierung aktiv.
+Um die Größe des RAM zu ändern, ändere den Wert (in Byte) hinter `RAM Size`. Um die Größe des V-RAM zu ändern, ändere den Wert (in Byte) hinter `V-RAM Size`. Die Änderung wird mit der nächsten Assemblierung aktiv.  
+
+**Nummerales System ändern**  
+Wähle im Menü `Options` aus.  
+Ändere das System per Klick auf `Hexadecimal` auf ein hexadezimales oder wahlweise per Klick auf `Decimal` auf ein dezimales. Beachte, dass die Änderung lediglich Auswirkungen auf die Werte im Code hat, jedoch NICHT auf die der Registeranzeige: Registerwerte werden weiterhin als Hexadezimalzahl angezeigt.  
+
+**Breakpoint setzen**  
+Sollte ein Programm nicht wie gewünscht funktionieren, kann das Setzen eines sogenannten Breakpoints bei der Suche nach dem Fehler helfen. Dabei stoppt das Programm automatisch an der gewünschten Stelle, um beispielsweise Werte im RAM auszulesen.  
+Setze einen Breakpoint, indem Du auf die entsprechende Zeilennummer klickst. Die rote Färbung sowie die rote Markierung vor der Zeilennummer markieren den Breakpoint. Es ist möglich, auch mehrere Breakpoints innerhalb eines Programms zu setzen.  
+
 
 ***
-###4. FAQ###
+###4. Problembehebung###
 1. `mov` in RAM überschreibt Bytes bei der Bildschirmausgabe.  
 A: `mov` schreibt standardmäßig ein Word, benutze `movb` um ein Überschreiben zu verhindern.  
 
