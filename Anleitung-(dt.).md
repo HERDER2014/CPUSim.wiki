@@ -193,6 +193,9 @@ Wähle im Menü `Options` aus.
 Sollte ein Programm nicht wie gewünscht funktionieren, kann das Setzen eines sogenannten Breakpoints bei der Suche nach dem Fehler helfen. Dabei stoppt das Programm automatisch an der gewünschten Stelle, um beispielsweise Werte im RAM auszulesen.  
 Setze einen Breakpoint, indem Du auf die entsprechende Zeilennummer klickst. Die rote Färbung sowie die rote Markierung vor der Zeilennummer markieren den Breakpoint. Es ist möglich, auch mehrere Breakpoints innerhalb eines Programms zu setzen.  
 
+**Taktfrequenz bei der Ausführung ändern**  
+Nach der Assemblierung des Programms besteht die Möglichkeit, auf die Ausführungsgeschwindigkeit Einfluss zu nehmen. Mit der Einstellung `max` läuft das Programm mit der höchstmöglichen Geschwindigkeit ab. Andernfalls findet die angebenene Geschwindigkeit Verwendung.  
+
 ***  
 
 ###4. Problembehebung  
