@@ -165,7 +165,12 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 **Sonstige Befehle**  
 >`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
 >`db` - speichert einen Byte an der aktuellen Adresse des Instruction Pointers (drop byte)
->`ckb` - löscht alle Tastatureingaben im Zwischenspeicher (clear keyboard buffer
+>`ckb` - löscht alle Tastatureingaben im Zwischenspeicher (clear keyboard buffer  
+
+>`;#RAM: [WERT]` - beeinflusst die Größe des RAM (Wert als Hexadezimal)  
+>`;#VRAM: [WERT]` - beeinflusst die Größe des VRAM (Wert als Hexadezimalzahl)  
+>`;#CLOCK: [WERT]` - beeinflusst die Taktung   
+>`;#CLOCKUNIT: [Hz,KHz,KHz,max]` - beeinflusst die Einheit der Taktung  
 
 ***  
 ###3. Programmfunktionen###
