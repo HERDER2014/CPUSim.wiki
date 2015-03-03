@@ -2,7 +2,7 @@
 ###Inhalt###
 1. Systemanforderungen
 2. Befehlssatz
-3. Benutzung des Programms  
+3. Programmfunktionen  
 4. Problembehebung  
 
 ***
@@ -166,7 +166,7 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
 
 ***  
-###3. Bedienung des Programms###
+###3. Programmfunktionen###
 **Programm assemblieren und starten**  
 Assembliere das Programm per Mausklick auf `Assemble`. 
 Um es zu starten, hast Du mehrere Möglichkeiten:   
@@ -185,7 +185,7 @@ hellgrüne Zelle - Video-Pointer
 Wähle im Menü `Options` aus.  
 Um die Größe des RAM zu ändern, ändere den Wert (in Byte) hinter `RAM Size`. Um die Größe des V-RAM zu ändern, ändere den Wert (in Byte) hinter `V-RAM Size`. Die Änderung wird mit der nächsten Assemblierung aktiv.  
 
-**Nummerales System ändern**  
+**Nummerales System ändern (Hexadezimal <-> Dezimal)**  
 Wähle im Menü `Options` aus.  
 Ändere das System per Klick auf `Hexadecimal` auf ein hexadezimales oder wahlweise per Klick auf `Decimal` auf ein dezimales. Beachte, dass die Änderung lediglich Auswirkungen auf die Werte im Code hat, jedoch NICHT auf die der Registeranzeige: Registerwerte werden weiterhin als Hexadezimalzahl angezeigt.  
 
@@ -195,6 +195,16 @@ Setze einen Breakpoint, indem Du auf die entsprechende Zeilennummer klickst. Die
 
 **Taktfrequenz bei der Ausführung ändern**  
 Nach der Assemblierung des Programms besteht die Möglichkeit, auf die Ausführungsgeschwindigkeit Einfluss zu nehmen. Mit der Einstellung `max` läuft das Programm mit der höchstmöglichen Geschwindigkeit ab. Andernfalls findet die angebenene Geschwindigkeit Verwendung.  
+
+**Suchen**  
+Verwende die Suchfunktion, um bei längerem Code schnell die gewünschte Stelle zu finden. Drücke `Strg` + `F`, um die Suchfunktion aufzurufen (oder alternativ über das Menü per `Edit` und `Find ...`).  
+Um nur ganze Wörter zu suchen, setze einen Haken vor `Whole words only`. Für die Beachtung von Groß- und Kleinschreibung setze einen Haken vor `Case sensititve`. Um die gesamte Datei zu durchsuchen und nicht bei der momentanen Zeile zu beginnen, setze einen Haken vor "Search entire file".  
+
+**Video-RAM-Ausgabe anzeigen**  
+Öffne das Fenster mit der Video-RAM-Ausgabe per Klick auf `Show Screen`. Sollten Werte im Video-RAM-Bereich gespeichert sein, so werden diese hier ausgegeben.  
+
+**Speichern und Öffnen**  
+Speichere den Code über `File` und `Save` bzw. `Save As ...` in der Menüleiste. Du kannst ihn bei einer späteren Sitzung wieder mit `Open ...` öffnen.  
 
 ***  
 
