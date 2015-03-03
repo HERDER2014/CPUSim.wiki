@@ -164,6 +164,8 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
   
 **Sonstige Befehle**  
 >`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
+>`db` - speichert einen Byte an der aktuellen Adresse des Instruction Pointers (drop byte)
+>`ckb` - löscht alle Tastatureingaben im Zwischenspeicher (clear keyboard buffer
 
 ***  
 ###3. Programmfunktionen###
@@ -180,6 +182,7 @@ gelbe Zelle - Instruction-Pointer
 blaue Zelle - Base-Pointer  
 dunkelgrüne Zelle - Stack-Pointer  
 hellgrüne Zelle - Video-Pointer  
+rosa Zelle - Zelle, auf den sich der momentane Programmschritt bezieht    
 
 **Größe des (V-)RAM ändern**  
 Wähle im Menü `Options` aus.  
