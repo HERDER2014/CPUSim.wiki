@@ -74,7 +74,7 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >a = b - setzt 'Z'-Flag  
 >a < b - setzt 'S'-Flag  
 >> cmp R,x  
->> cmp R,R 
+>> cmp R,R  
 
 **Sprungbefehle**  
 >`jmp a` - unbedingter Sprung: springt zu Adresse a  
