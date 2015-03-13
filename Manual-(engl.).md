@@ -122,7 +122,7 @@ To use the program, we recommend at least a **Dual Core** - processor.
 >> JNO [x]  
 >> JNO [R]  
 >   
-> `CALL a` - CALL a subroutine specified in operand: stores the address after the CALL command on the stack and jumps from the subroutine year, which could be terminated by `RET`  
+> `CALL a` - CALL a subroutine specified in operand: stores the address after the CALL command on the stack and jumps from the subroutine , which could be terminated by `RET`  
 >> CALL [x]  
 >> CALL [R]  
 >> CALL lbl  
@@ -150,7 +150,7 @@ To use the program, we recommend at least a **Dual Core** - processor.
 >> OR R, X  
 >> OR R, R  
 >  
-> `XOR a, b` - XOR'ing  
+> `XOR a, b` - XOR operation  
 >> XOR R, x  
 >> XOR R, R  
   
