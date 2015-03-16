@@ -122,15 +122,15 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >>jno [x]  
 >>jno [R]  
 >
->`jk a` - bedingter Sprung: wenn K-Flag (overflow) gesetzt, springe zu Adresse a 
->>jo lbl  
->>jo [x]  
->>jo [R]   
+>`jk a` - bedingter Sprung: wenn K-Flag gesetzt, springe zu Adresse a 
+>>jk lbl  
+>>jk [x]  
+>>jk [R]   
 >
 >`jnk a` - bedingter Sprung: wenn K-Flag nicht gesetzt, springe zu Adresse a 
->>jno lbl  
->>jno [x]  
->>jno [R]  
+>>jnk lbl  
+>>jnk [x]  
+>>jnk [R]  
 >
 >`call a` - Aufruf einer im Operanden angegebenen Unterroutine: speichert die Adresse nach dem CALL-Befehl auf dem Stack ab und springt in das Unterprogramm a, das durch `ret` beendet werden kann
 >>call [x]  
