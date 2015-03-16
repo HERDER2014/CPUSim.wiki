@@ -12,12 +12,12 @@ To use the program, we recommend at least a **Dual Core** - processor.
 
 ***  
 
-###. 2 Instruction Set  
+###2. Instruction Set  
 **Notes**  
 `X` = hexadecimal number  
 `R` = (value) in register  
 `[R]` = (value) address of the value in register  
-`[X] '= (value) address the hexadecimal value  
+`[X]` = (value) address the hexadecimal value  
 
 **Shift commands**  
 > `MOV a, b` - writes the value of y in x  
@@ -97,25 +97,25 @@ To use the program, we recommend at least a **Dual Core** - processor.
 >> JZ [x]  
 >> JZ [R]  
 >  
-> `JNZ a` - conditional jump: if Z flag is not set, jump to address a  
->> JNZ lbl
->> JNZ [x]
->> JNZ [R]
->  
-> `JE a`  - conditional jump: equivalent to JZ  
->> JE lbl
->> JE [x]
->> JE [R]
->  
-> `JNE a`  - conditional jump: equivalent to JNZ  
->> JNE lbl
->> JNE [x]
->> JNE [R]
+> `JNZ a` - conditional jump: if Z flag is not set, jump to address a     
+>> JNZ lbl  
+>> JNZ [x]  
+>> JNZ [R]  
+>   
+> `JE a`  - conditional jump: equivalent to JZ    
+>> JE lbl  
+>> JE [x]  
+>> JE [R]  
+>   
+> `JNE a`  - conditional jump: equivalent to JNZ    
+>> JNE lbl  
+>> JNE [x]  
+>> JNE [R]  
 >  
 > `JO a`  - conditional jump: if O flag (overflow) is set, jump to address a  
->> JO lbl  
->> JO [x]  
->> JO [R]  
+>> JO lbl   
+>> JO [x]   
+>> JO [R]   
 >    
 > `JNO a` - conditional jump: if O flag (overflow) is not set, jump to address a  
 >> JNO lbl  
