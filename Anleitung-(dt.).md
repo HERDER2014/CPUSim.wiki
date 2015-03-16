@@ -29,8 +29,8 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >>mov R,R  
 >>mov R,[R+x]    
 >>mov [R+x],R  
->>movb[x],R (schreibt den Wert als Byte)
->>movw[x],R (schreibt den Wert als Word, standardmäßig bei mov)
+>>movb[x],R (schreibt den Wert als Byte)  
+>>movw[x],R (schreibt den Wert als Word, standardmäßig bei mov)  
    
 **Rechenoperationen**  
 >`add a,b` - addiert die Werte a und b und schreibt das Ergebnis in a  
@@ -122,6 +122,16 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 >>jno [x]  
 >>jno [R]  
 >
+>`jk a` - bedingter Sprung: wenn K-Flag (overflow) gesetzt, springe zu Adresse a 
+>>jo lbl  
+>>jo [x]  
+>>jo [R]   
+>
+>`jnk a` - bedingter Sprung: wenn K-Flag nicht gesetzt, springe zu Adresse a 
+>>jno lbl  
+>>jno [x]  
+>>jno [R]  
+>
 >`call a` - Aufruf einer im Operanden angegebenen Unterroutine: speichert die Adresse nach dem CALL-Befehl auf dem Stack ab und springt in das Unterprogramm a, das durch `ret` beendet werden kann
 >>call [x]  
 >>call [R]  
@@ -165,7 +175,7 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 **Sonstige Befehle**  
 >`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
 >`db` - speichert einen Byte an der aktuellen Adresse des Instruction Pointers (drop byte)
->`ckb` - löscht alle Tastatureingaben im Zwischenspeicher (clear keyboard buffer  
+>`ckb` - löscht alle Tastatureingaben im Zwischenspeicher (clear keyboard buffer)  
 
 >`;#RAM: [WERT]` - beeinflusst die Größe des RAM (Wert als Hexadezimal)  
 >`;#VRAM: [WERT]` - beeinflusst die Größe des VRAM (Wert als Hexadezimalzahl)  
@@ -179,7 +189,7 @@ Assembliere das Programm per Mausklick auf `Assemble`.
 Um es zu starten, hast Du mehrere Möglichkeiten:   
 `Run` - das Programm wird ohne Verzögerung ausgeführt  
 `Step` - führt einen Programmschritt aus  
-`Step Over` - führt das Programm bis zum nächsten Programmaufruf aus  
+`Step Over` - folgt als nächster Programmschritt CALL, so wird das Programm so lange ausgeführt, bis RET erreicht wird (= Unterfunktion wird ausgeführt)
 
 **Bedeutung der Zellen-Markierungen im RAM**  
 Markierungen geben Positionen von Pointer im RAM an:  
