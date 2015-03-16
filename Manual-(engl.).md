@@ -189,7 +189,7 @@ Assemble the program by clicking on `Assemble`.
 Choose one of the following options:  
 `Run` - the program is executed without delay  
 `Step` - executes a program step of  
-`Step Over` - runs the program until the next program CALL  
+`Step Over` - if CALL follows as a next program step, the program is executed until RET is reached (= sub-function is executed)  
   
 **Meaning of cell markers in RAM**  
 Colours indicate positions of certain pointers in RAM:  
