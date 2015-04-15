@@ -20,8 +20,7 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 `[x]` = (Wert an) Adresse des Hexadezimalwertes    
 
 **Verschiebungsbefehle**
-`asm
-mov a,b` - schreibt den Wert y in x
+`mov a,b` - schreibt den Wert y in x
 ```asm
 mov R,x 
 mov R,[R]  
@@ -33,58 +32,68 @@ mov R,[R+x]
 mov [R+x],R  
 ```
 `movb a,b` - schreibt den Wert als Byte (wie `mov`) 
+
 `movw a,b` - schreibt den Wert als Word, standardmäßig bei mov (wie `mov`)  
-   
+
 **Rechenoperationen**  
 `add a,b` - addiert die Werte a und b und schreibt das Ergebnis in a  
-    add R,x  
-    add R,[R]  
-    add R,[x]  
-    add R,R  
-
+```asm
+add R,x  
+add R,[R]  
+add R,[x]  
+add R,R  
+```
 `sub a,b` - subtrahiert den Wert b von a und schreibt das Ergebnis in a   
-    sub R,x  
-    sub R,[x]  
-    sub R,[R]  
-    sub R,R  
-
+```asm
+sub R,x  
+sub R,[x]  
+sub R,[R]  
+sub R,R  
+```
 `mul a,b` - multipliziert die Werte a und b miteinander und schreibt das Ergebnis in a  
-    mul R,x  
-    mul R,[x]  
-    mul R,[R]  
-    mul R,R  
-  
+```asm
+mul R,x  
+mul R,[x]  
+mul R,[R]  
+mul R,R  
+```
 `div a,b` - dividiert den Wert b durch a und schreibt das Ergebnis in a  
-    div R,x  
-    div R,[x]  
-    div R,[R]  
-    div R,R
-  
+```asm
+div R,x  
+div R,[x]  
+div R,[R]  
+div R,R
+```
 `mod a,b` - dividiert den Wert b durch a und schreibt den Rest in a  
-    mod R,x  
-    mod R,[x]  
-    mod R,[R]  
-    mod R,R  
-
+```asm
+mod R,x  
+mod R,[x]  
+mod R,[R]  
+mod R,R  
+```
 `inc a` - erhöht den Wert von a  
-    inc R  
-
+```asm
+inc R  
+```
 `dec a` - verringert den Wert von a  
-    dec R  
-
+```asm
+dec R  
+```
 **Vergleiche**  
 `cmp a,b` - vergleicht die Werte a und b miteinander und setzt in folgenden Fällen ein "Flag"  
 a = b - setzt 'Z'-Flag  
 a < b - setzt 'S'-Flag  
-    cmp R,x  
-    cmp R,R  
-
+```asm
+cmp R,x  
+cmp R,R  
+```
 **Sprungbefehle**  
 `jmp a` - unbedingter Sprung: springt zu Adresse a  
-    jmp [R]  
-    jmp [x]  
-    jmp lbl  
-
+```asm
+jmp [R]  
+jmp [x]  
+jmp lbl  
+```
 Bedingte Sprungbefehle (gleiche verwendung wie `jmp`)
 `js a` - bedingter Sprung: wenn S-Flag gesetzt, springe zu Adresse a
 `jns a` - bedingter Sprung: wenn S-Flag nicht gesetzt, springe zu Adresse a  
@@ -98,45 +107,54 @@ Bedingte Sprungbefehle (gleiche verwendung wie `jmp`)
 `jnk a` - bedingter Sprung: wenn K-Flag nicht gesetzt, springe zu Adresse a 
 
 `call a` - Aufruf einer im Operanden angegebenen Unterroutine: speichert die Adresse nach dem CALL-Befehl auf dem Stack ab und springt in das Unterprogramm a, das durch `ret` beendet werden kann
-    call [x]  
-    call [R]  
-    call lbl  
-
+```asm
+call [x]  
+call [R]  
+call lbl  
+```
 `ret` - beendet die Unterroutine und fährt an der im Stack abgelegten Adresse fort
 
 **Stackbefehle**
 `push a` - legt den Wert a im RAM auf dem Stack ab  
-    push R  
-    push x  
-
+```asm
+push R  
+push x  
+```
 `pop a` - löscht den Top-Wert des Stacks (mit Parameter a: und gibt ihn in a aus)
-    pop  
-    pop R  
-
+```asm
+pop  
+pop R  
+```
 **Logische Befehle**
 `not a` - NICHT-Verknüpfung
-    not R  
-
+```asm
+not R  
+```
 `and a,b` - UND-Verknüpfung
-    and R,x  
-    and R,R  
-
+```asm
+and R,x  
+and R,R  
+```
 `or a,b` - ODER-Verknüpfung
-    or R,x  
-    or R,R 
- 
+```asm
+or R,x  
+or R,R 
+```
 `xor a,b` - XODER-Verknüpfung
-    xor R,x  
-    xor R,R  
-
+```asm
+xor R,x  
+xor R,R  
+```
 **Ein- und Ausgabebefehle**  
 `IN a` - Eingabe eines Tastaturbefehls  
-    IN R  
-  
+```asm
+IN R  
+```
 `OUT a` - Ausgabe über den Video-RAM   
-    OUT R  
-    OUT x  
-  
+```asm
+OUT R  
+OUT x  
+```
 **Sonstige Befehle**  
 `lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
 `db` - speichert einen Byte an der aktuellen Adresse des Instruction Pointers (drop byte)
