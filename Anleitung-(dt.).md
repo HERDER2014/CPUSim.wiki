@@ -21,14 +21,17 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 
 **Verschiebungsbefehle**
 `mov a,b` - schreibt den Wert y in x  
-    mov R,x 
-    mov R,[R]  
-    mov R,[x]  
-    mov [R],R  
-    mov [x],R  
-    mov R,R  
-    mov R,[R+x]    
-    mov [R+x],R  
+```assambler
+mov R,x 
+mov R,[R]  
+mov R,[x]  
+mov [R],R  
+mov [x],R  
+mov R,R  
+mov R,[R+x]    
+mov [R+x],R  
+```
+
 `movb a,b` - schreibt den Wert als Byte (wie `mov`) 
 `movw a,b` - schreibt den Wert als Word, standardmäßig bei mov (wie `mov`)  
    
