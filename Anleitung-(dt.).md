@@ -21,7 +21,7 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 
 **Verschiebungsbefehle**
 `mov a,b` - schreibt den Wert y in x  
-```assambler
+```asm
 mov R,x 
 mov R,[R]  
 mov R,[x]  
