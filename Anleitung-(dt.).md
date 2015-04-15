@@ -20,8 +20,7 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 `[x]` = (Wert an) Adresse des Hexadezimalwertes    
 
 **Verschiebungsbefehle**
-`mov a,b` - schreibt den Wert y in x  
-```asm
+`mov a,b` - schreibt den Wert y in x  ```asm
 mov R,x 
 mov R,[R]  
 mov R,[x]  
@@ -31,7 +30,6 @@ mov R,R
 mov R,[R+x]    
 mov [R+x],R  
 ```
-
 `movb a,b` - schreibt den Wert als Byte (wie `mov`) 
 `movw a,b` - schreibt den Wert als Word, standardmäßig bei mov (wie `mov`)  
    
