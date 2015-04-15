@@ -95,17 +95,18 @@ jmp [x]
 jmp lbl  
 ```
 Bedingte Sprungbefehle (gleiche verwendung wie `jmp`)
-`js a` - bedingter Sprung: wenn S-Flag gesetzt, springe zu Adresse a
-`jns a` - bedingter Sprung: wenn S-Flag nicht gesetzt, springe zu Adresse a  
-`jz a` - bedingter Sprung: wenn Z-Flag gesetzt, springe zu Adresse a
-`jnz a` - bedingter Sprung: wenn Z-Flag nicht gesetzt, springe zu Adresse a   
-`je a` - bedingter Sprung: äquivalent zu jz 
-`jne a` - bedingter Sprung: äquivalent zu jnz 
-`jo a` - bedingter Sprung: wenn O-Flag (overflow) gesetzt, springe zu Adresse a
-`jno a` - bedingter Sprung: wenn O-Flag (overflow) nicht gesetzt, springe zu Adresse a
-`jk a` - bedingter Sprung: wenn K-Flag gesetzt, springe zu Adresse a
-`jnk a` - bedingter Sprung: wenn K-Flag nicht gesetzt, springe zu Adresse a 
-
+```asm
+js a  ; bedingter Sprung: wenn S-Flag gesetzt, springe zu Adresse a
+jns a ; bedingter Sprung: wenn S-Flag nicht gesetzt, springe zu Adresse a  
+jz a  ; bedingter Sprung: wenn Z-Flag gesetzt, springe zu Adresse a
+jnz a ; bedingter Sprung: wenn Z-Flag nicht gesetzt, springe zu Adresse a   
+je a  ; bedingter Sprung: äquivalent zu jz 
+jne a ; bedingter Sprung: äquivalent zu jnz 
+jo a  ; bedingter Sprung: wenn O-Flag (overflow) gesetzt, springe zu Adresse a
+jno a ; bedingter Sprung: wenn O-Flag (overflow) nicht gesetzt, springe zu Adresse a
+jk a  ; bedingter Sprung: wenn K-Flag gesetzt, springe zu Adresse a
+jnk a ; bedingter Sprung: wenn K-Flag nicht gesetzt, springe zu Adresse a 
+```
 `call a` - Aufruf einer im Operanden angegebenen Unterroutine: speichert die Adresse nach dem CALL-Befehl auf dem Stack ab und springt in das Unterprogramm a, das durch `ret` beendet werden kann
 ```asm
 call [x]  
