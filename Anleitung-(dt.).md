@@ -20,167 +20,129 @@ Um das Programm sinnvoll nutzen zu können, empfehlen wir mindestens einen **Dua
 `[x]` = (Wert an) Adresse des Hexadezimalwertes    
 
 **Verschiebungsbefehle**
->`mov a,b` - schreibt den Wert y in x  
->>mov R,x 
->>mov R,[R]  
->>mov R,[x]  
->>mov [R],R  
->>mov [x],R  
->>mov R,R  
->>mov R,[R+x]    
->>mov [R+x],R  
->>movb[x],R (schreibt den Wert als Byte)  
->>movw[x],R (schreibt den Wert als Word, standardmäßig bei mov)  
+`mov a,b` - schreibt den Wert y in x  
+    mov R,x 
+    mov R,[R]  
+    mov R,[x]  
+    mov [R],R  
+    mov [x],R  
+    mov R,R  
+    mov R,[R+x]    
+    mov [R+x],R  
+`movb a,b` - schreibt den Wert als Byte (wie `mov`) 
+`movw a,b` - schreibt den Wert als Word, standardmäßig bei mov (wie `mov`)  
    
 **Rechenoperationen**  
->`add a,b` - addiert die Werte a und b und schreibt das Ergebnis in a  
->>add R,x  
->>add R,[R]  
->>add R,[x]  
->>add R,R  
->  
->`sub a,b` - subtrahiert den Wert b von a und schreibt das Ergebnis in a   
->>sub R,x  
->>sub R,[x]  
->>sub R,[R]  
->>sub R,R  
->
->`mul a,b` - multipliziert die Werte a und b miteinander und schreibt das Ergebnis in a  
->>mul R,x  
->>mul R,[x]  
->>mul R,[R]  
->>mul R,R  
->  
->`div a,b` - dividiert den Wert b durch a und schreibt das Ergebnis in a  
->>div R,x  
->>div R,[x]  
->>div R,[R]  
->>div R,R
->  
->`mod a,b` - dividiert den Wert b durch a und schreibt den Rest in a  
->>mod R,x  
->>mod R,[x]  
->>mod R,[R]  
->>mod R,R  
->
->`inc a` - erhöht den Wert von a  
->>inc R  
->
->`dec a` - verringert den Wert von a  
->>dec R  
+`add a,b` - addiert die Werte a und b und schreibt das Ergebnis in a  
+    add R,x  
+    add R,[R]  
+    add R,[x]  
+    add R,R  
+
+`sub a,b` - subtrahiert den Wert b von a und schreibt das Ergebnis in a   
+    sub R,x  
+    sub R,[x]  
+    sub R,[R]  
+    sub R,R  
+
+`mul a,b` - multipliziert die Werte a und b miteinander und schreibt das Ergebnis in a  
+    mul R,x  
+    mul R,[x]  
+    mul R,[R]  
+    mul R,R  
+  
+`div a,b` - dividiert den Wert b durch a und schreibt das Ergebnis in a  
+    div R,x  
+    div R,[x]  
+    div R,[R]  
+    div R,R
+  
+`mod a,b` - dividiert den Wert b durch a und schreibt den Rest in a  
+    mod R,x  
+    mod R,[x]  
+    mod R,[R]  
+    mod R,R  
+
+`inc a` - erhöht den Wert von a  
+    inc R  
+
+`dec a` - verringert den Wert von a  
+    dec R  
 
 **Vergleiche**  
->`cmp a,b` - vergleicht die Werte a und b miteinander und setzt in folgenden Fällen ein "Flag"  
->a = b - setzt 'Z'-Flag  
->a < b - setzt 'S'-Flag  
->> cmp R,x  
->> cmp R,R  
+`cmp a,b` - vergleicht die Werte a und b miteinander und setzt in folgenden Fällen ein "Flag"  
+a = b - setzt 'Z'-Flag  
+a < b - setzt 'S'-Flag  
+    cmp R,x  
+    cmp R,R  
 
 **Sprungbefehle**  
->`jmp a` - unbedingter Sprung: springt zu Adresse a  
->>jmp [R]  
->>jmp [x]  
->>jmp lbl  
->
->`js a` - bedingter Sprung: wenn S-Flag gesetzt, springe zu Adresse a  
->>js lbl  
->>js [x]  
->>js [R]  
->
->`jns a` - bedingter Sprung: wenn S-Flag nicht gesetzt, springe zu Adresse a  
->>jns lbl  
->>jns [x]  
->>jns [R]  
->
->`jz a` - bedingter Sprung: wenn Z-Flag gesetzt, springe zu Adresse a  
->>jz lbl  
->>jz [x]  
->>jz [R]  
->
->`jnz a` - bedingter Sprung: wenn Z-Flag nicht gesetzt, springe zu Adresse a    
->>jnz lbl  
->>jnz [x]  
->>jnz [R]  
->
->`je a` - bedingter Sprung: äquivalent zu jz 
->>je lbl  
->>je [x]  
->>je [R]  
->
->`jne a` - bedingter Sprung: äquivalent zu jnz 
->>jne lbl  
->>jne [x]  
->>jne [R]  
->
->`jo a` - bedingter Sprung: wenn O-Flag (overflow) gesetzt, springe zu Adresse a 
->>jo lbl  
->>jo [x]  
->>jo [R]   
->
->`jno a` - bedingter Sprung: wenn O-Flag (overflow) nicht gesetzt, springe zu Adresse a 
->>jno lbl  
->>jno [x]  
->>jno [R]  
->
->`jk a` - bedingter Sprung: wenn K-Flag gesetzt, springe zu Adresse a 
->>jk lbl  
->>jk [x]  
->>jk [R]   
->
->`jnk a` - bedingter Sprung: wenn K-Flag nicht gesetzt, springe zu Adresse a 
->>jnk lbl  
->>jnk [x]  
->>jnk [R]  
->
->`call a` - Aufruf einer im Operanden angegebenen Unterroutine: speichert die Adresse nach dem CALL-Befehl auf dem Stack ab und springt in das Unterprogramm a, das durch `ret` beendet werden kann
->>call [x]  
->>call [R]  
->>call lbl  
->
->>`ret` - beendet die Unterroutine und fährt an der im Stack abgelegten Adresse fort
+`jmp a` - unbedingter Sprung: springt zu Adresse a  
+    jmp [R]  
+    jmp [x]  
+    jmp lbl  
+
+Bedingte Sprungbefehle (gleiche verwendung wie `jmp`)
+`js a` - bedingter Sprung: wenn S-Flag gesetzt, springe zu Adresse a
+`jns a` - bedingter Sprung: wenn S-Flag nicht gesetzt, springe zu Adresse a  
+`jz a` - bedingter Sprung: wenn Z-Flag gesetzt, springe zu Adresse a
+`jnz a` - bedingter Sprung: wenn Z-Flag nicht gesetzt, springe zu Adresse a   
+`je a` - bedingter Sprung: äquivalent zu jz 
+`jne a` - bedingter Sprung: äquivalent zu jnz 
+`jo a` - bedingter Sprung: wenn O-Flag (overflow) gesetzt, springe zu Adresse a
+`jno a` - bedingter Sprung: wenn O-Flag (overflow) nicht gesetzt, springe zu Adresse a
+`jk a` - bedingter Sprung: wenn K-Flag gesetzt, springe zu Adresse a
+`jnk a` - bedingter Sprung: wenn K-Flag nicht gesetzt, springe zu Adresse a 
+
+`call a` - Aufruf einer im Operanden angegebenen Unterroutine: speichert die Adresse nach dem CALL-Befehl auf dem Stack ab und springt in das Unterprogramm a, das durch `ret` beendet werden kann
+    call [x]  
+    call [R]  
+    call lbl  
+
+`ret` - beendet die Unterroutine und fährt an der im Stack abgelegten Adresse fort
 
 **Stackbefehle**
->`push a` - legt den Wert a im RAM auf dem Stack ab  
->>push R  
->>push x  
->
->`pop a` - löscht den Top-Wert des Stacks (mit Parameter a: und gibt ihn in a aus)
->>pop  
->>pop R  
+`push a` - legt den Wert a im RAM auf dem Stack ab  
+    push R  
+    push x  
+
+`pop a` - löscht den Top-Wert des Stacks (mit Parameter a: und gibt ihn in a aus)
+    pop  
+    pop R  
 
 **Logische Befehle**
->`not a` - NICHT-Verknüpfung
->>not R  
->
->`and a,b` - UND-Verknüpfung
->>and R,x  
->>and R,R  
->
->`or a,b` - ODER-Verknüpfung
->>or R,x  
->>or R,R 
-> 
->`xor a,b` - XODER-Verknüpfung
->>xor R,x  
->>xor R,R  
+`not a` - NICHT-Verknüpfung
+    not R  
+
+`and a,b` - UND-Verknüpfung
+    and R,x  
+    and R,R  
+
+`or a,b` - ODER-Verknüpfung
+    or R,x  
+    or R,R 
+ 
+`xor a,b` - XODER-Verknüpfung
+    xor R,x  
+    xor R,R  
 
 **Ein- und Ausgabebefehle**  
->`IN a` - Eingabe eines Tastaturbefehls  
->>IN R  
->  
->`OUT a` - Ausgabe über den Video-RAM   
->>OUT R  
->>OUT x  
+`IN a` - Eingabe eines Tastaturbefehls  
+    IN R  
+  
+`OUT a` - Ausgabe über den Video-RAM   
+    OUT R  
+    OUT x  
   
 **Sonstige Befehle**  
->`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
->`db` - speichert einen Byte an der aktuellen Adresse des Instruction Pointers (drop byte)
->`ckb` - löscht alle Tastatureingaben im Zwischenspeicher (clear keyboard buffer)  
+`lbl:` - erstellt eine Sprungmarke, zu der bspw. mit `jmp lbl` gesprungen werden  
+`db` - speichert einen Byte an der aktuellen Adresse des Instruction Pointers (drop byte)
+`ckb` - löscht alle Tastatureingaben im Zwischenspeicher (clear keyboard buffer)  
 
->`;#RAM: [WERT]` - beeinflusst die Größe des RAM (Wert als Hexadezimal)  
->`;#VRAM: [WERT]` - beeinflusst die Größe des VRAM (Wert als Hexadezimalzahl)  
->`;#CLOCK: [WERT]` - beeinflusst die Taktung   
->`;#CLOCKUNIT: [Hz,KHz,KHz,max]` - beeinflusst die Einheit der Taktung  
+`;#RAM: [WERT]` - beeinflusst die Größe des RAM (Wert als Hexadezimal)  
+`;#VRAM: [WERT]` - beeinflusst die Größe des VRAM (Wert als Hexadezimalzahl)  
+`;#CLOCK: [WERT]` - beeinflusst die Taktung   
+`;#CLOCKUNIT: [Hz,KHz,KHz,max]` - beeinflusst die Einheit der Taktung  
 
 ***  
 ###3. Programmfunktionen###
